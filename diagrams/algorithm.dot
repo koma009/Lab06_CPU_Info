@@ -1,0 +1,16 @@
+digraph CpuMonitor {
+ graph [rankdir=TB, bgcolor="white"];
+ node [shape=box, fontname="DejaVu Sans"];
+ start [label="Прочитать параметры и\nGetNativeSystemInfo()",shape=oval];
+ read [label="GetSystemTimes(): начальные счётчики"];
+ load [label="При необходимости запустить\nсобственную тестовую нагрузку"];
+ sleep [label="Sleep(interval)"];
+ again [label="GetSystemTimes(): новые счётчики"];
+ calc [label="Вычислить разность времени\nи процент занятости CPU"];
+ save [label="Вывести результат и записать CSV"];
+ more [shape=diamond,label="Есть ещё измерения?"];
+ stop [shape=oval,label="Остановить нагрузку\nи завершить программу"];
+ start -> read -> load -> sleep -> again -> calc -> save -> more;
+ more -> sleep [label="Да"];
+ more -> stop [label="Нет"];
+}
